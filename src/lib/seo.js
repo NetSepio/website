@@ -1,7 +1,9 @@
+import { COMPANY, EREBRUS, SOCIALS, SOTREUS } from './site';
+
 export const SITE_URL = 'https://netsepio.com';
 
 /**
- * Per-page metadata with its own Open Graph and Twitter card.
+ * Per-page metadata with its own canonical URL, Open Graph card and Twitter card.
  * Next.js replaces (not merges) a parent's openGraph, so every page sets the full object.
  */
 export function pageMetadata({ path, title, description, image, imageAlt }) {
@@ -22,27 +24,38 @@ export function pageMetadata({ path, title, description, image, imageAlt }) {
         twitter: {
             card: 'summary_large_image',
             site: '@netsepio',
+            creator: '@netsepio',
             title,
             description,
-            images: [image],
+            images: [{ url: image, alt: imageAlt }],
         },
     };
 }
 
+/* Descriptions stay under ~160 characters so search results show them whole. */
 export const HOME_META = {
     path: '/',
     title: 'NetSepio — Sovereignty, security and privacy for the open internet',
     description:
-        'Sovereignty is not a feature. It is the foundation. NetSepio builds Erebrus, private connectivity that is post-quantum ready, and Sotreus, situational awareness that stays on your device.',
+        'NetSepio builds Erebrus, private connectivity that is post-quantum ready, and Sotreus, situational awareness that stays on your device.',
     image: '/images/og/home.png',
     imageAlt: 'NetSepio — Sovereignty. Security. Privacy.',
+};
+
+export const MISSION_META = {
+    path: '/mission',
+    title: 'Our mission — Sovereignty is the foundation | NetSepio',
+    description:
+        'NetSepio exists to return agency to the people who use the network. Our mission, vision and the principles behind everything we build.',
+    image: '/images/og/mission.png',
+    imageAlt: 'NetSepio mission — Sovereignty is not a feature. It is the foundation.',
 };
 
 export const EREBRUS_META = {
     path: '/erebrus',
     title: 'Erebrus by NetSepio — Private connectivity, post-quantum ready',
     description:
-        'Erebrus seals each VPN tunnel key with ML-KEM-768 + X25519, so traffic recorded today stays sealed later. VPN, Firewall, Drop and Private AI on a community-run node network you can run yourself.',
+        'VPN, Firewall, Drop and Private AI on a community-run node network. The Erebrus app seals each VPN tunnel key with ML-KEM-768 + X25519.',
     image: '/images/og/erebrus.png',
     imageAlt: 'Erebrus — Private connectivity. Post-quantum ready.',
 };
@@ -51,16 +64,96 @@ export const SOTREUS_META = {
     path: '/sotreus',
     title: 'Sotreus by NetSepio — Protect the self. Perceive the world.',
     description:
-        'Sotreus is a private instrument for the space around you: see what nearby electronics broadcast, remember what you have encountered, and add airspace and orbital context. On your device, not in a cloud.',
+        'See what nearby electronics broadcast, remember what you have encountered, and add airspace and orbital context. All on your device.',
     image: '/images/og/sotreus.png',
     imageAlt: 'Sotreus — Protect the self. Perceive the world.',
 };
 
-export const MISSION_META = {
-    path: '/mission',
-    title: 'Mission | NetSepio',
+export const PRIVACY_META = {
+    path: '/privacy.html',
+    title: 'Privacy Policy | NetSepio',
     description:
-        'Sovereignty is not a feature. It is the foundation. Why NetSepio builds for sovereignty, security and privacy on the open internet, and the principles behind it.',
-    image: '/images/og/mission.png',
-    imageAlt: 'NetSepio mission — Sovereignty is not a feature. It is the foundation.',
+        'How NetSepio LLC handles information on netsepio.com: no cookies, no analytics, no trackers. What we receive when you contact us, and your rights.',
+    image: '/images/og/privacy.png',
+    imageAlt: 'NetSepio Privacy Policy',
 };
+
+export const TERMS_META = {
+    path: '/terms.html',
+    title: 'Terms of Use | NetSepio',
+    description:
+        'The terms for using netsepio.com, published by NetSepio LLC: acceptable use, intellectual property, disclaimers, liability and governing law.',
+    image: '/images/og/terms.png',
+    imageAlt: 'NetSepio Terms of Use',
+};
+
+export const ALL_PAGES = [HOME_META, MISSION_META, EREBRUS_META, SOTREUS_META, PRIVACY_META, TERMS_META];
+
+/* ---------- Structured data (schema.org JSON-LD) ---------- */
+
+const ORG_ID = `${SITE_URL}/#organization`;
+
+export const organizationJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+        {
+            '@type': 'Organization',
+            '@id': ORG_ID,
+            name: COMPANY.shortName,
+            legalName: COMPANY.name,
+            url: SITE_URL,
+            logo: `${SITE_URL}/logo512.png`,
+            email: COMPANY.email,
+            address: { '@type': 'PostalAddress', ...COMPANY.address },
+            sameAs: [SOCIALS.x, SOCIALS.linkedin, SOCIALS.github, SOCIALS.discord, SOCIALS.telegram, SOCIALS.substack],
+        },
+        {
+            '@type': 'WebSite',
+            '@id': `${SITE_URL}/#website`,
+            name: 'NetSepio',
+            url: SITE_URL,
+            inLanguage: 'en',
+            publisher: { '@id': ORG_ID },
+        },
+    ],
+};
+
+const app = ({ name, meta, url, operatingSystem, category, downloadUrl }) => ({
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name,
+    description: meta.description,
+    url,
+    image: `${SITE_URL}${meta.image}`,
+    applicationCategory: category,
+    operatingSystem,
+    downloadUrl,
+    publisher: { '@id': ORG_ID },
+    mainEntityOfPage: `${SITE_URL}${meta.path}`,
+});
+
+export const erebrusJsonLd = app({
+    name: 'Erebrus',
+    meta: EREBRUS_META,
+    url: EREBRUS.site,
+    operatingSystem: 'Android, iOS, Windows, Linux',
+    category: 'SecurityApplication',
+    downloadUrl: EREBRUS.googlePlay,
+});
+
+export const sotreusJsonLd = app({
+    name: 'Sotreus',
+    meta: SOTREUS_META,
+    url: SOTREUS.site,
+    operatingSystem: 'Android',
+    category: 'UtilitiesApplication',
+    downloadUrl: SOTREUS.download,
+});
+
+/* Renders JSON-LD safely inside a <script> tag. */
+export const JsonLd = ({ data }) => (
+    <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }}
+    />
+);

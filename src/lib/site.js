@@ -96,3 +96,26 @@ export const SOTREUS_ANSWERS = [
     ['What have I seen before?', 'Which tagged or fingerprinted entities have appeared somewhere else.'],
     ['What is around or above me?', 'Nearby aircraft, drone Remote ID broadcasts and satellite passes, when you turn context on.'],
 ];
+
+/* The company behind netsepio.com, Erebrus and Sotreus. Matches the product sites' legal pages. */
+export const COMPANY = {
+    name: 'NetSepio LLC',
+    shortName: 'NetSepio',
+    email: 'support@netsepio.com',
+    website: 'https://netsepio.com',
+    postalAddress:
+        'NetSepio LLC, Georgia, Tbilisi, Krtsanisi District, Nino and Ilia Nakashidzeebi Str., N1, (formerly Avlev), Bl. N3, Apt. N3.',
+    address: {
+        streetAddress: 'Nino and Ilia Nakashidzeebi Str., N1 (formerly Avlev), Bl. N3, Apt. N3',
+        addressLocality: 'Tbilisi',
+        addressRegion: 'Krtsanisi District',
+        addressCountry: 'GE',
+    },
+};
+
+export const LEGAL_UPDATED = 'December 13, 2026';
+
+export const PRODUCT_POLICIES = [
+    { name: 'Erebrus', privacy: 'https://erebrus.io/privacy', terms: 'https://erebrus.io/terms' },
+    { name: 'Sotreus', privacy: 'https://sotreus.com/privacy', terms: 'https://sotreus.com/terms' },
+];

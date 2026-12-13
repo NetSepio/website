@@ -235,7 +235,28 @@ const cards = () => ({
         ],
         footer: footerRow('Sovereignty · Security · Privacy', 'netsepio.com/mission'),
     }),
+    privacy: legalCard('Privacy', 'Policy', 'No cookies. No analytics. No trackers.', 'netsepio.com/privacy.html'),
+    terms: legalCard('Terms of', 'Use', 'Plain rules for using netsepio.com.', 'netsepio.com/terms.html'),
 });
+
+/* Legal pages: the faint globe, a big two-part title, and the company name. */
+function legalCard(first, second, line, url) {
+    return frame({
+        glow: 'radial-gradient(circle at 88% 50%, rgba(10,34,48,1) 0%, rgba(4,9,21,0) 60%)',
+        art: h('img', { src: globeSvg(520), width: 520, height: 520, style: { position: 'absolute', right: -200, top: 55, opacity: 0.55 } }),
+        children: [
+            label('Legal · NetSepio LLC'),
+            h(
+                'div',
+                { style: { display: 'flex', alignItems: 'baseline', gap: 28, marginTop: 18 } },
+                h('div', { style: { display: 'flex', fontFamily: 'Anton', fontSize: 150, lineHeight: 0.9, textTransform: 'uppercase' } }, first),
+                gradientText(second, TEAL_FOOTAGE, 150)
+            ),
+            h('div', { style: { display: 'flex', fontSize: 38, fontWeight: 600, marginTop: 22, letterSpacing: -1, color: '#E6EEF3' } }, line),
+        ],
+        footer: footerRow('Sovereignty · Security · Privacy', url),
+    });
+}
 
 async function main() {
     LOGO = `data:image/png;base64,${read('public/images/Logo.png').toString('base64')}`;
@@ -254,8 +275,10 @@ async function main() {
         fs.writeFileSync(outPath, buffer);
         console.log(`✓ OG image written to ${path.relative(root, outPath)} (${WIDTH}x${HEIGHT}, ${(buffer.length / 1024).toFixed(0)} KB)`);
     }
-    // Legacy path kept for links that already point at the old banner.
-    fs.copyFileSync(path.join(outDir, 'home.png'), path.join(root, 'public/images/og-banner.png'));
+    // Older preview-image paths still cached by social platforms now show the current home card.
+    for (const legacy of ['public/images/og-banner.png', 'public/assets/NetSepio_metadata_image.png']) {
+        fs.copyFileSync(path.join(outDir, 'home.png'), path.join(root, legacy));
+    }
 
     await writeIcons();
 }

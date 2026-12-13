@@ -1,168 +1,206 @@
 import React from 'react';
-import LegalDocument, { SupportEmailLink } from '../../components/LegalDocument';
+import LegalDocument, { CompanyDetails, SupportEmailLink } from '../../components/LegalDocument';
+import { TERMS_META, pageMetadata } from '../../lib/seo';
+import { COMPANY } from '../../lib/site';
 
-export const metadata = {
-    title: 'Terms of Use | NetSepio',
-    description: 'The rules and conditions for using the NetSepio website and services.',
-};
+export const metadata = pageMetadata(TERMS_META);
+
+const mail = <SupportEmailLink />;
+
+const summary = [
+    'These Terms cover netsepio.com and the NetSepio community channels we run.',
+    'Erebrus and Sotreus apps and services are covered by their own terms.',
+    'Read, link to and quote the site freely with attribution; ask before republishing it.',
+    'The site is provided as is, and these Terms are governed by United States law.',
+];
 
 const sections = [
     {
-        code: '01',
-        title: 'Acceptance of Terms',
+        id: 'who-we-are',
+        title: 'Who we are',
         body: (
             <>
                 <p>
-                    Welcome to NetSepio. These Terms of Use govern your access to and
-                    use of the NetSepio website at{' '}
-                    <a href="https://netsepio.com/" className="text-brand-cyan hover:text-neon transition-colors">https://netsepio.com/</a>{' '}
-                    and related services (together, the &quot;Service&quot;).
+                    netsepio.com is published by <strong>{COMPANY.name}</strong>{' '}(&ldquo;NetSepio&rdquo;, &ldquo;we&rdquo;,
+                    &ldquo;us&rdquo;), the company behind Erebrus and Sotreus. In these Terms, &ldquo;you&rdquo; means the
+                    person using the Services.
                 </p>
+                <CompanyDetails />
+            </>
+        ),
+    },
+    {
+        id: 'agreement',
+        title: 'Agreement to these Terms',
+        body: (
+            <>
                 <p>
-                    By accessing the Service, you accept these Terms in full. If you
-                    do not agree with any part of them, do not continue to use the
-                    Service.
+                    These Terms govern your access to and use of the netsepio.com website, its content, and the NetSepio
+                    newsletter and community channels we run (together, the &ldquo;Services&rdquo;).
+                </p>
+                <p>By using the Services, you agree to these Terms. If you do not agree, do not use them.</p>
+                <p>
+                    The Erebrus and Sotreus apps, devices and services have their own terms at{' '}
+                    <a href="https://erebrus.io/terms">erebrus.io/terms</a> and{' '}
+                    <a href="https://sotreus.com/terms">sotreus.com/terms</a>. If those terms conflict with these, the
+                    product terms apply to that product.
                 </p>
             </>
         ),
     },
     {
-        code: '02',
-        title: 'Definitions',
+        id: 'eligibility',
+        title: 'Eligibility',
         body: (
-            <>
-                <p>
-                    &quot;You&quot; and &quot;your&quot; refer to the person accessing the Service.
-                    &quot;NetSepio,&quot; &quot;we,&quot; &quot;our,&quot; and &quot;us&quot; refer to the company behind
-                    the Service. Singular, plural, and capitalization variants of
-                    these terms are interchangeable and refer to the same parties.
-                </p>
-            </>
+            <p>
+                You must be legally able to agree to these Terms where you live. If you use the Services on behalf of an
+                organization, you confirm that you have authority to accept these Terms for it.
+            </p>
         ),
     },
     {
-        code: '03',
-        title: 'Intellectual Property',
+        id: 'acceptable-use',
+        title: 'Acceptable use',
         body: (
             <>
-                <p>
-                    Unless otherwise stated, NetSepio and/or its licensors own the
-                    intellectual property rights for all material on the Service. All
-                    intellectual property rights are reserved. You may access material
-                    from the Service for your own personal use, subject to the
-                    restrictions set in these Terms.
-                </p>
-            </>
-        ),
-    },
-    {
-        code: '04',
-        title: 'Acceptable Use',
-        body: (
-            <>
-                <p>You must not:</p>
+                <p>When you use the Services, you must not:</p>
                 <ul>
-                    <li>Republish material from NetSepio</li>
-                    <li>Sell, rent, or sub-license material from NetSepio</li>
-                    <li>Reproduce, duplicate, or copy material from NetSepio</li>
-                    <li>Redistribute content from NetSepio</li>
+                    <li>Break the law, or help anyone else break it</li>
+                    <li>Attempt to disrupt, overload, probe or gain unauthorized access to the Services or their hosting</li>
+                    <li>Scrape or copy the site in a way that burdens it or bypasses technical limits</li>
+                    <li>Impersonate NetSepio, or suggest that we endorse you or your product when we do not</li>
+                    <li>Harass, threaten or spam other people in our community channels</li>
                 </ul>
+            </>
+        ),
+    },
+    {
+        id: 'intellectual-property',
+        title: 'Intellectual property',
+        body: (
+            <>
                 <p>
-                    You also agree not to use the Service in any way that is unlawful,
-                    harms others, or interferes with the operation and security of the
-                    Service.
+                    NetSepio and its licensors own the content, design, names and logos on netsepio.com, including the
+                    NetSepio, Erebrus and Sotreus names and marks. All rights not expressly granted are reserved.
+                </p>
+                <p>
+                    You may read the site, share links to it and quote reasonable excerpts with attribution. Do not
+                    republish, sell, sublicense or redistribute the site&apos;s content, or use our names and logos, without
+                    our written permission.
+                </p>
+                <p>
+                    Source code we publish on GitHub is governed by the licence stated in each repository. Where no licence
+                    is stated, all rights are reserved.
                 </p>
             </>
         ),
     },
     {
-        code: '05',
-        title: 'Community Content',
+        id: 'community',
+        title: 'Community channels',
         body: (
-            <>
-                <p>
-                    Where the Service allows comments or community contributions,
-                    NetSepio reserves the right to monitor all such content and to
-                    remove anything that is inappropriate, offensive, or in breach of
-                    these Terms. Content you post reflects your own views, not ours,
-                    and you are responsible for it.
-                </p>
-            </>
+            <p>
+                Our Discord, Telegram and other community spaces are also governed by the rules of those platforms. Content
+                you post is your responsibility and reflects your own views. We may moderate, remove content, or remove
+                members who break these Terms or the channel rules.
+            </p>
         ),
     },
     {
-        code: '06',
-        title: 'Third-Party Links',
+        id: 'information',
+        title: 'Information on the site',
         body: (
-            <>
-                <p>
-                    The Service may link to external sites and services — including
-                    our own products hosted on separate domains — that are governed by
-                    their own terms and privacy policies. We are not responsible for
-                    the content or practices of third-party sites.
-                </p>
-            </>
+            <p>
+                We describe our products as accurately as we can, but features, availability and supported platforms
+                change. Details on netsepio.com are general information, not a promise of a specific feature, and not
+                legal, security or financial advice. The product sites and documentation describe what each product does
+                today.
+            </p>
         ),
     },
     {
-        code: '07',
-        title: 'No Warranties and Limitation of Liability',
+        id: 'third-parties',
+        title: 'Third-party links',
+        body: (
+            <p>
+                The Services link to sites and services we do not control, including app stores, GitHub, Substack and
+                social platforms, as well as our own products on separate domains. Each is governed by its own terms and
+                privacy policy, and we are not responsible for third-party content or practices.
+            </p>
+        ),
+    },
+    {
+        id: 'disclaimers',
+        title: 'Disclaimers',
+        body: (
+            <p>
+                The Services are provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo;, without warranties of any
+                kind, express or implied, including warranties of merchantability, fitness for a particular purpose and
+                non-infringement. We do not promise that the Services will be uninterrupted, error-free or always
+                available.
+            </p>
+        ),
+    },
+    {
+        id: 'liability',
+        title: 'Limitation of liability',
         body: (
             <>
                 <p>
-                    The Service is provided on an &quot;AS IS&quot; and &quot;AS AVAILABLE&quot; basis,
-                    without warranties of any kind, express or implied.
-                </p>
-                <p>
-                    To the maximum extent permitted by applicable law, in no event
-                    shall NetSepio, its affiliates, directors, employees, or licensors
-                    be liable for any direct, indirect, incidental, special,
-                    consequential, or punitive damages — including loss of profits,
-                    data, use, goodwill, or other intangible losses — resulting from:
+                    To the maximum extent permitted by law, NetSepio, its affiliates, directors, employees and licensors
+                    will not be liable for any indirect, incidental, special, consequential or punitive damages, or for any
+                    loss of profits, data, use or goodwill, resulting from:
                 </p>
                 <ul>
-                    <li>Your access to, use of, or inability to access or use the Service</li>
-                    <li>Any conduct or content of any third party on the Service</li>
-                    <li>Any unauthorized access, use, or alteration of your transmissions or content</li>
+                    <li>Your access to, use of, or inability to use the Services</li>
+                    <li>Any conduct or content of any third party on or linked from the Services</li>
+                    <li>Any unauthorized access to or alteration of your communications with us</li>
                 </ul>
-                <p>
-                    We assume no liability for any damages or consequences arising
-                    from the use of our services.
-                </p>
+                <p>Some jurisdictions do not allow these limitations, so they may not all apply to you.</p>
             </>
         ),
     },
     {
-        code: '08',
+        id: 'indemnification',
         title: 'Indemnification',
         body: (
-            <>
-                <p>
-                    You agree to defend, indemnify, and hold harmless NetSepio and its
-                    licensees and licensors, and their employees, contractors, agents,
-                    officers, and directors, from and against any and all claims,
-                    damages, obligations, losses, liabilities, costs or debt, and
-                    expenses (including but not limited to attorney&apos;s fees) resulting
-                    from or arising out of (a) your use and access of the Service, or
-                    (b) a breach of these Terms.
-                </p>
-            </>
+            <p>
+                You agree to defend, indemnify and hold harmless NetSepio and its affiliates, officers, directors,
+                employees and agents from claims, damages, losses, liabilities and expenses, including reasonable
+                legal fees, arising from your misuse of the Services or your breach of these Terms.
+            </p>
         ),
     },
     {
-        code: '09',
-        title: 'Changes and Contact',
+        id: 'changes',
+        title: 'Changes to these Terms',
+        body: (
+            <p>
+                We may update the Services and these Terms. We will change the &ldquo;Last updated&rdquo; date above, and
+                for material changes we will take reasonable steps to give notice, such as on this page. Continuing to use
+                the Services after an update means you accept the updated Terms.
+            </p>
+        ),
+    },
+    {
+        id: 'law',
+        title: 'Governing law and disputes',
+        body: (
+            <p>
+                These Terms are governed by the laws of the United States and, where applicable, the laws of the state or
+                jurisdiction in which NetSepio or its operating entity is established, without regard to conflict-of-law
+                principles. Courts located in the United States have jurisdiction unless applicable consumer-protection law
+                requires otherwise.
+            </p>
+        ),
+    },
+    {
+        id: 'contact',
+        title: 'Contact',
         body: (
             <>
-                <p>
-                    We may revise these Terms at any time. Changes take effect when
-                    posted on this page, and your continued use of the Service
-                    constitutes acceptance of the revised Terms.
-                </p>
-                <p>
-                    Questions about these Terms? Contact us at{' '}
-                    <SupportEmailLink />.
-                </p>
+                <p>Questions about these Terms: {mail}.</p>
+                <p>Postal contact, if required: {COMPANY.postalAddress}</p>
             </>
         ),
     },
@@ -171,9 +209,15 @@ const sections = [
 export default function TermsOfUsePage() {
     return (
         <LegalDocument
-            documentCode="TERMS_OF_USE"
-            title={<>Terms of <span className="text-gradient">Use</span></>}
-            updatedAt="2026-07-10"
+            current="terms"
+            title="Terms of Use"
+            intro={
+                <p>
+                    Plain rules for using netsepio.com and the community channels we run: what you can expect from us, and
+                    what we ask of you.
+                </p>
+            }
+            summary={summary}
             sections={sections}
         />
     );

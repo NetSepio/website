@@ -2,8 +2,6 @@
 @import '@fontsource/inter/400.css';
 @import '@fontsource/inter/500.css';
 @import '@fontsource/inter/600.css';
-@import '@fontsource/space-grotesk/500.css';
-@import '@fontsource/space-grotesk/700.css';
 @import '@fontsource/jetbrains-mono/400.css';
 @import '@fontsource/jetbrains-mono/600.css';
 
@@ -45,107 +43,6 @@
 }
 
 @layer utilities {
-  /* Frosted HUD surfaces — sharp corners, thin luminous borders */
-  .glass {
-    @apply bg-black/40 backdrop-blur-md border border-brand-cyan/15;
-  }
-
-  .hud-panel {
-    @apply relative border border-brand-cyan/15 backdrop-blur-sm;
-    background: linear-gradient(180deg, rgba(8, 26, 30, 0.55), rgba(3, 10, 13, 0.85));
-  }
-
-  .hud-panel-solid {
-    @apply relative border border-brand-cyan/15;
-    background: linear-gradient(180deg, #071318, #030a0d);
-  }
-
-  /* Legacy alias used across sections — now maps to the HUD surface */
-  .glass-card {
-    @apply hud-panel;
-  }
-
-  .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-cyan via-neon to-brand-cyan;
-  }
-
-  .text-glow {
-    text-shadow: 0 0 28px rgba(0, 255, 225, 0.4);
-  }
-
-  /* Terminal-style micro labels */
-  .mono-label {
-    @apply font-mono text-[11px] uppercase tracking-[0.3em] text-brand-cyan/80;
-  }
-
-  /* Blueprint grid backdrops */
-  .bg-hud-grid {
-    background-image:
-      linear-gradient(rgba(8, 217, 197, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(8, 217, 197, 0.05) 1px, transparent 1px);
-    background-size: 44px 44px;
-  }
-
-  .bg-hud-grid-fine {
-    background-image:
-      linear-gradient(rgba(8, 217, 197, 0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(8, 217, 197, 0.035) 1px, transparent 1px);
-    background-size: 22px 22px;
-  }
-
-  /* CRT scanlines for panel interiors */
-  .scanlines::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: repeating-linear-gradient(
-      0deg,
-      rgba(255, 255, 255, 0.025) 0px,
-      rgba(255, 255, 255, 0.025) 1px,
-      transparent 1px,
-      transparent 3px
-    );
-  }
-
-  /* Sweeping scan beam — parent needs relative + overflow-hidden */
-  .scan-beam {
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 90px;
-    pointer-events: none;
-    background: linear-gradient(to bottom, transparent, rgba(0, 255, 225, 0.07), transparent);
-    animation: scan 7s linear infinite;
-  }
-
-  /* Angular buttons — corners notched via clip-path */
-  .btn-hud {
-    @apply relative inline-flex items-center justify-center gap-2 px-8 py-4 font-heading font-bold tracking-widest uppercase text-sm bg-gradient-to-r from-brand-cyan to-neon text-black transition-all duration-300;
-    clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
-  }
-  .btn-hud:hover {
-    box-shadow: 0 0 32px rgba(0, 255, 225, 0.45);
-    filter: brightness(1.1);
-  }
-
-  .btn-hud-outline {
-    @apply relative inline-flex items-center justify-center gap-2 px-8 py-4 font-heading font-bold tracking-widest uppercase text-sm border border-brand-cyan/40 text-brand-cyan bg-brand-cyan/5 transition-all duration-300;
-    clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
-  }
-  .btn-hud-outline:hover {
-    @apply bg-brand-cyan/15 text-white;
-    box-shadow: 0 0 24px rgba(8, 217, 197, 0.25);
-  }
-
-  .btn-hud-ghost {
-    @apply relative inline-flex items-center justify-center gap-2 px-8 py-4 font-heading font-bold tracking-widest uppercase text-sm border border-white/15 text-gray-300 transition-all duration-300;
-    clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
-  }
-  .btn-hud-ghost:hover {
-    @apply border-white/40 text-white bg-white/5;
-  }
-
   /* ---- Manifesto theme (Dec 2026 redesign) ---- */
 
   /* Moving light inside display letters */
@@ -217,6 +114,27 @@
   .panel {
     @apply rounded-3xl border border-line bg-ink-2/70;
   }
+
+  /* Long-form text on the legal pages. */
+  .legal-prose {
+    @apply space-y-4 text-[17px] leading-relaxed text-fog;
+  }
+  .legal-prose strong {
+    @apply font-semibold text-white;
+  }
+  .legal-prose a {
+    @apply text-brand-cyan underline decoration-brand-cyan/40 underline-offset-4 transition-colors hover:decoration-brand-cyan;
+  }
+  .legal-prose ul {
+    @apply space-y-2.5;
+  }
+  .legal-prose li {
+    @apply relative pl-6;
+  }
+  .legal-prose li::before {
+    content: '';
+    @apply absolute left-0 top-[0.7em] h-1.5 w-1.5 rounded-full bg-brand-cyan;
+  }
 }
 
 @keyframes scrollcue {
@@ -231,7 +149,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .footage-text, .footage-ember, .footage-amber, .animate-blob, .animate-blink, .animate-scan, .animate-spin-slow, .scan-beam {
+  .footage-text, .footage-ember, .footage-amber {
     animation: none !important;
   }
 }

@@ -1,169 +1,259 @@
 import React from 'react';
-import LegalDocument, { SupportEmailLink } from '../../components/LegalDocument';
+import LegalDocument, { CompanyDetails, SupportEmailLink } from '../../components/LegalDocument';
+import { PRIVACY_META, pageMetadata } from '../../lib/seo';
+import { COMPANY } from '../../lib/site';
 
-export const metadata = {
-    title: 'Privacy Policy | NetSepio',
-    description: 'How NetSepio collects, uses, and protects information across its website and services.',
-};
+export const metadata = pageMetadata(PRIVACY_META);
+
+const mail = <SupportEmailLink />;
+
+const summary = [
+    'netsepio.com sets no cookies and runs no analytics, tracking pixels or third-party scripts.',
+    'We only receive personal information when you choose to send it, such as an email to support.',
+    'We do not sell or rent personal information, and we never use it for advertising profiles.',
+    'Erebrus and Sotreus have their own privacy policies for their apps and services.',
+];
 
 const sections = [
     {
-        code: '01',
-        title: 'Our Approach',
+        id: 'who-we-are',
+        title: 'Who we are',
         body: (
             <>
                 <p>
-                    NetSepio builds privacy-first technology, and this policy is written
-                    to match: collect little, explain clearly, and give you control.
-                    It describes what information we collect when you use our website
-                    and services, how we use it, and the choices you have.
+                    netsepio.com is published by <strong>{COMPANY.name}</strong>{' '}(&ldquo;NetSepio&rdquo;, &ldquo;we&rdquo;,
+                    &ldquo;us&rdquo;). We build Erebrus, private connectivity that is post-quantum ready, and Sotreus,
+                    situational awareness that stays on your device. Our mission is to return agency to the people who use
+                    the network.
+                </p>
+                <p>NetSepio is responsible for the personal information described in this policy. You can reach us here:</p>
+                <CompanyDetails />
+            </>
+        ),
+    },
+    {
+        id: 'scope',
+        title: 'What this policy covers',
+        body: (
+            <>
+                <p>
+                    This policy covers the netsepio.com website, emails you exchange with us, and the NetSepio newsletter
+                    and community channels we run (together, the &ldquo;Services&rdquo;).
                 </p>
                 <p>
-                    By using the Service, you agree to the collection and use of
-                    information as described in this Privacy Policy.
+                    It does not cover the Erebrus or Sotreus apps, devices and services. Those have their own policies at{' '}
+                    <a href="https://erebrus.io/privacy">erebrus.io/privacy</a> and{' '}
+                    <a href="https://sotreus.com/privacy">sotreus.com/privacy</a>.
                 </p>
             </>
         ),
     },
     {
-        code: '02',
-        title: 'Information You Provide',
+        id: 'website',
+        title: 'The netsepio.com website',
         body: (
             <>
                 <p>
-                    When you interact with us — for example by subscribing to updates,
-                    joining our community, or contacting support — we may ask for
-                    information that can identify or contact you, such as:
+                    netsepio.com is a static website. It uses no analytics, no cookies, no tracking pixels and no
+                    third-party scripts, and its fonts and images are served from netsepio.com itself. There are no forms
+                    on the site, and you never need an account to read it.
                 </p>
-                <ul>
-                    <li>Email address</li>
-                    <li>First and last name</li>
-                    <li>Social handles you choose to share (such as X or Discord)</li>
-                </ul>
                 <p>
-                    You are never required to provide more than what a given feature
-                    needs to work.
+                    The site is hosted on GitHub Pages. Like any web host, GitHub processes technical information such as
+                    your IP address, browser details and the pages requested to deliver the site and protect its service,
+                    under the GitHub Privacy Statement. NetSepio does not use that information to identify or profile
+                    visitors.
                 </p>
             </>
         ),
     },
     {
-        code: '03',
-        title: 'Information Collected Automatically',
+        id: 'you-provide',
+        title: 'Information you choose to send us',
         body: (
             <>
-                <p>
-                    When you use the Service, some usage data is collected
-                    automatically. This may include your device&apos;s IP address,
-                    browser type and version, the pages you visit, the time and date
-                    of your visit, and other diagnostic data. We use this to operate,
-                    secure, and improve the Service — not to build advertising
-                    profiles.
-                </p>
-            </>
-        ),
-    },
-    {
-        code: '04',
-        title: 'Cookies and Tracking Technologies',
-        body: (
-            <>
-                <p>
-                    We use a minimal set of cookies and similar technologies to keep
-                    the Service functional and to understand how it is used:
-                </p>
+                <p>We only receive personal information from you when you decide to share it:</p>
                 <ul>
                     <li>
-                        <strong className="text-white">Session cookies</strong> — deleted when you close your
-                        browser; used to keep basic functionality working.
+                        <strong>Email:</strong> if you write to {mail}, we receive your email address and whatever you
+                        include in your message.
                     </li>
                     <li>
-                        <strong className="text-white">Persistent cookies</strong> — remain on your device to
-                        remember preferences between visits.
+                        <strong>Newsletter:</strong> if you subscribe on Substack, Substack collects your email address and
+                        shares it with us as the publisher so we can send you updates.
                     </li>
                     <li>
-                        <strong className="text-white">Web beacons</strong> — small electronic files that may be
-                        used in emails or on pages to count visits and verify system
-                        integrity.
+                        <strong>Community:</strong> if you join our Discord, Telegram, X, LinkedIn or GitHub spaces, those
+                        platforms show us your public profile and the messages you post there.
                     </li>
                 </ul>
-                <p>
-                    You can instruct your browser to refuse all cookies or to indicate
-                    when a cookie is being sent. Some parts of the Service may not
-                    function without them.
-                </p>
+                <p>Please share only what is needed for your question.</p>
             </>
         ),
     },
     {
-        code: '05',
-        title: 'How We Use Information',
+        id: 'not-collected',
+        title: 'What we do not collect',
+        body: (
+            <ul>
+                <li>Website analytics, cookies, advertising identifiers or cross-site tracking data.</li>
+                <li>Browsing history, location or device fingerprints from visitors to netsepio.com.</li>
+                <li>Payment details: nothing is sold on netsepio.com.</li>
+            </ul>
+        ),
+    },
+    {
+        id: 'use',
+        title: 'How we use information',
         body: (
             <>
-                <p>We use the information we collect to:</p>
+                <p>We use the limited information we receive to:</p>
                 <ul>
-                    <li>Provide, maintain, and improve the Service</li>
-                    <li>Communicate with you about updates, features, and support</li>
-                    <li>Monitor usage to detect abuse and keep the Service secure</li>
-                    <li>Comply with legal obligations</li>
+                    <li>Answer your questions and provide support</li>
+                    <li>Send the newsletter you subscribed to</li>
+                    <li>Run and moderate our community channels</li>
+                    <li>Keep the Services secure and prevent abuse</li>
+                    <li>Meet legal obligations</li>
                 </ul>
-                <p>
-                    We do not sell your personal information.
-                </p>
+                <p>We do not sell or rent personal information, and we do not use it to build advertising profiles.</p>
             </>
         ),
     },
     {
-        code: '06',
-        title: 'Security of Data and No Liability',
+        id: 'sharing',
+        title: 'How we share information',
         body: (
             <>
-                <p>
-                    The security of your data is important to us — but no method of
-                    transmission over the internet or method of electronic storage is
-                    100% secure. While we strive to use commercially acceptable means
-                    to protect your personal data, we cannot guarantee its absolute
-                    security.
-                </p>
-                <p>
-                    By using the Service, you acknowledge and agree that NetSepio
-                    assumes no liability for any data breaches, leaks, unauthorized
-                    access, or loss of information. You use the Service at your own
-                    risk.
-                </p>
+                <p>We share personal information only:</p>
+                <ul>
+                    <li>
+                        With service providers that help us run the Services, such as GitHub (hosting), Substack
+                        (newsletter) and our email provider, acting under their own terms and privacy policies.
+                    </li>
+                    <li>When the law requires it, or to protect the rights and safety of our users, the public or NetSepio.</li>
+                    <li>
+                        As part of a merger, acquisition or similar transaction, with the information remaining under this
+                        policy&apos;s protections.
+                    </li>
+                </ul>
             </>
         ),
     },
     {
-        code: '07',
-        title: 'Indemnification',
+        id: 'legal-bases',
+        title: 'Legal bases for processing',
         body: (
             <>
-                <p>
-                    By accessing our Service, you agree to fully indemnify, defend,
-                    and hold harmless NetSepio, its affiliates, and their respective
-                    directors, officers, employees, and agents from any claims,
-                    liabilities, damages, losses, or expenses — including reasonable
-                    attorney fees — arising out of or in any way connected with your
-                    use of the Service or your violation of this Privacy Policy.
-                </p>
+                <p>Where laws such as the GDPR apply, we rely on:</p>
+                <ul>
+                    <li>
+                        <strong>Consent:</strong> for the newsletter. You can unsubscribe at any time.
+                    </li>
+                    <li>
+                        <strong>Legitimate interests:</strong> to answer support requests, run our community and keep the
+                        Services secure.
+                    </li>
+                    <li>
+                        <strong>Legal obligation:</strong> where the law requires us to keep or disclose information.
+                    </li>
+                </ul>
             </>
         ),
     },
     {
-        code: '08',
-        title: 'Changes and Contact',
+        id: 'retention',
+        title: 'Data retention',
+        body: (
+            <ul>
+                <li>
+                    <strong>Support emails</strong> are kept as long as needed to resolve your request and meet legal
+                    obligations.
+                </li>
+                <li>
+                    <strong>Newsletter subscriptions</strong> are kept until you unsubscribe or ask us to delete them.
+                </li>
+                <li>
+                    <strong>Community posts</strong> stay on the platform where you posted them, under that
+                    platform&apos;s rules, until you or a moderator remove them.
+                </li>
+            </ul>
+        ),
+    },
+    {
+        id: 'security',
+        title: 'Security',
+        body: (
+            <p>
+                netsepio.com is served only over HTTPS and collects nothing through the browser. We limit who at NetSepio
+                can see support and newsletter data. No system is perfectly secure, so we cannot guarantee absolute
+                security. Report suspected vulnerabilities to {mail}.
+            </p>
+        ),
+    },
+    {
+        id: 'rights',
+        title: 'Your choices and rights',
         body: (
             <>
                 <p>
-                    We may update this Privacy Policy from time to time. Changes take
-                    effect when posted on this page, and material changes will be
-                    reflected in the &quot;last updated&quot; date above.
+                    Depending on where you live, you may have rights to access, correct, delete, restrict or object to the
+                    processing of personal information we hold about you, and to receive a copy of it. California residents
+                    have rights under the CCPA/CPRA; people in the EEA, UK and similar regions have GDPR-style rights,
+                    including withdrawing consent and lodging a complaint with a supervisory authority.
                 </p>
-                <p>
-                    Questions about this policy or your data? Contact us at{' '}
-                    <SupportEmailLink />.
-                </p>
+                <p>To make a request, email {mail}. We may need to verify your request before acting on it.</p>
+            </>
+        ),
+    },
+    {
+        id: 'transfers',
+        title: 'International transfers',
+        body: (
+            <p>
+                NetSepio and our service providers may process the limited information we receive in the United States,
+                Georgia and other countries, whose data-protection laws may differ from yours. Where required, we use
+                appropriate safeguards for these transfers.
+            </p>
+        ),
+    },
+    {
+        id: 'children',
+        title: 'Children',
+        body: (
+            <p>
+                The Services are not directed to children under 13, and we do not knowingly collect personal information
+                from them. If you believe a child has given us personal information, contact us and we will delete it.
+            </p>
+        ),
+    },
+    {
+        id: 'third-parties',
+        title: 'Links to other sites',
+        body: (
+            <p>
+                netsepio.com links to our product sites (erebrus.io and sotreus.com), app stores (Google Play and
+                TestFlight), our documentation, GitHub, Substack and social platforms. Their own privacy policies govern
+                how they handle information once you follow a link.
+            </p>
+        ),
+    },
+    {
+        id: 'changes',
+        title: 'Changes to this policy',
+        body: (
+            <p>
+                We may update this policy from time to time. We will change the &ldquo;Last updated&rdquo; date above, and
+                for material changes we will take reasonable steps to tell you, such as a notice on this page.
+            </p>
+        ),
+    },
+    {
+        id: 'contact',
+        title: 'Contact',
+        body: (
+            <>
+                <p>Questions and privacy requests: {mail}.</p>
+                <p>Postal contact, if required: {COMPANY.postalAddress}</p>
             </>
         ),
     },
@@ -172,9 +262,15 @@ const sections = [
 export default function PrivacyPolicyPage() {
     return (
         <LegalDocument
-            documentCode="PRIVACY_POLICY"
-            title={<>Privacy <span className="text-gradient">Policy</span></>}
-            updatedAt="2026-07-10"
+            current="privacy"
+            title="Privacy Policy"
+            intro={
+                <p>
+                    Privacy is the default, not a setting. This policy explains the little information NetSepio receives
+                    through netsepio.com, why, and the control you have over it.
+                </p>
+            }
+            summary={summary}
             sections={sections}
         />
     );

@@ -1,6 +1,7 @@
 {
   "short_name": "NetSepio",
-  "name": "NetSepio — Privacy-first technology for the open internet",
+  "name": "NetSepio — Sovereignty, security and privacy for the open internet",
+  "description": "NetSepio builds Erebrus, private connectivity that is post-quantum ready, and Sotreus, situational awareness that stays on your device.",
   "icons": [
     {
       "src": "favicon.ico",
@@ -20,6 +21,6 @@
   ],
   "start_url": "/",
   "display": "standalone",
-  "theme_color": "#080b0e",
-  "background_color": "#080b0e"
+  "theme_color": "#040915",
+  "background_color": "#040915"
 }

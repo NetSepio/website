@@ -52,7 +52,7 @@ describe('Erebrus page', () => {
     expect(erebrusMetadata.alternates.canonical).toBe('/erebrus');
     expect(erebrusMetadata.openGraph.url).toBe('/erebrus');
     expect(erebrusMetadata.openGraph.images[0].url).toBe('/images/og/erebrus.png');
-    expect(erebrusMetadata.twitter.images).toEqual(['/images/og/erebrus.png']);
+    expect(erebrusMetadata.twitter.images[0].url).toBe('/images/og/erebrus.png');
   });
 });
 
