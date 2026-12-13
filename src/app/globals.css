@@ -1,3 +1,4 @@
+@import '@fontsource/anton/400.css';
 @import '@fontsource/inter/400.css';
 @import '@fontsource/inter/500.css';
 @import '@fontsource/inter/600.css';
@@ -11,8 +12,17 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-void text-white font-sans antialiased overflow-x-hidden;
+    @apply bg-ink text-white font-sans antialiased overflow-x-hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid #7FF5EA;
+    outline-offset: 3px;
   }
 
   ::selection {
@@ -23,11 +33,11 @@
     width: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: #020608;
+    background: #040915;
   }
   ::-webkit-scrollbar-thumb {
     background: rgba(8, 217, 197, 0.25);
-    border: 2px solid #020608;
+    border: 2px solid #040915;
   }
   ::-webkit-scrollbar-thumb:hover {
     background: rgba(8, 217, 197, 0.5);
@@ -134,5 +144,94 @@
   }
   .btn-hud-ghost:hover {
     @apply border-white/40 text-white bg-white/5;
+  }
+
+  /* ---- Manifesto theme (Dec 2026 redesign) ---- */
+
+  /* Moving light inside display letters */
+  .footage-text {
+    background-image:
+      radial-gradient(circle at 20% 30%, #08d9c5 0, transparent 26%),
+      radial-gradient(circle at 72% 62%, #ff6b35 0, transparent 22%),
+      radial-gradient(circle at 46% 82%, #0a8074 0, transparent 30%),
+      radial-gradient(circle at 86% 18%, #f2b33d 0, transparent 18%),
+      linear-gradient(118deg, #0b2a33 0%, #e6fffb 46%, #8ff3e8 58%, #0b2a33 100%);
+    background-size: 240% 240%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: footage 10s ease-in-out infinite alternate;
+  }
+
+  .footage-ember {
+    @apply footage-text;
+    background-image:
+      radial-gradient(circle at 25% 35%, #ffb27f 0, transparent 26%),
+      radial-gradient(circle at 70% 60%, #08d9c5 0, transparent 18%),
+      radial-gradient(circle at 50% 85%, #e0531f 0, transparent 30%),
+      linear-gradient(118deg, #3a1406 0%, #ff6b35 40%, #fff1e8 55%, #ff7e44 70%, #3a1406 100%);
+    background-size: 240% 240%;
+  }
+
+  .footage-amber {
+    @apply footage-text;
+    background-image:
+      radial-gradient(circle at 22% 30%, #6cb8f0 0, transparent 20%),
+      radial-gradient(circle at 74% 64%, #b9a6ff 0, transparent 20%),
+      radial-gradient(circle at 48% 84%, #c98a16 0, transparent 30%),
+      linear-gradient(118deg, #2b1f05 0%, #f2b33d 42%, #fff6dd 55%, #f2b33d 68%, #2b1f05 100%);
+    background-size: 240% 240%;
+  }
+
+  .stroke-text {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.38);
+  }
+
+  .bg-ink-radial {
+    background:
+      radial-gradient(ellipse at 78% 42%, #0a2230 0%, rgba(4, 9, 21, 0) 58%),
+      #040915;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.22em];
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-semibold transition-all duration-300 min-h-[48px];
+  }
+  .btn-light {
+    @apply btn bg-white text-ink hover:bg-brand-cyan;
+  }
+  .btn-line {
+    @apply btn border border-white/25 text-white hover:border-white/70 hover:bg-white/5;
+  }
+  .btn-erebrus {
+    @apply btn bg-erebrus text-[#170700] hover:bg-erebrus-hi;
+  }
+  .btn-sotreus {
+    @apply btn bg-sotreus text-[#1a1305] hover:brightness-110;
+  }
+
+  .panel {
+    @apply rounded-3xl border border-line bg-ink-2/70;
+  }
+}
+
+@keyframes scrollcue {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(260%); }
+}
+
+@keyframes footage {
+  0% { background-position: 0% 40%; }
+  100% { background-position: 100% 60%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .footage-text, .footage-ember, .footage-amber, .animate-blob, .animate-blink, .animate-scan, .animate-spin-slow, .scan-beam {
+    animation: none !important;
   }
 }

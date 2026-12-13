@@ -1,112 +1,122 @@
 'use client';
 
-import React, { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
-import { StatusDot } from "./hud";
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
+import { DOCS_URL } from "../lib/site";
 
-const links = [
-  { name: "Erebrus", url: "https://erebrus.io/", external: true },
-  { name: "ClawBrick", url: "https://clawbrick.com/", external: true },
-  { name: "Sotreus", url: "https://sotreus.com/", external: true },
+export const NAV_LINKS = [
   { name: "Mission", url: "/mission" },
-  { name: "Docs", url: "https://docs.netsepio.com/latest", external: true },
+  { name: "Erebrus", url: "/erebrus" },
+  { name: "Sotreus", url: "/sotreus" },
+  { name: "Docs", url: DOCS_URL, external: true },
 ];
 
-const NavLink = ({ link, mobile = false, onClick }) => (
-  <a
-    href={link.url}
-    target={link.external ? "_blank" : undefined}
-    rel={link.external ? "noreferrer" : undefined}
-    onClick={onClick}
-    className={
-      mobile
-        ? "block px-6 py-3 font-mono text-xs uppercase tracking-[0.2em] text-gray-300 hover:text-brand-cyan hover:bg-brand-cyan/5 transition-colors"
-        : "font-mono text-xs uppercase tracking-[0.2em] text-gray-400 hover:text-brand-cyan transition-colors"
-    }
-  >
-    {mobile && <span className="text-brand-cyan/40 mr-2">›</span>}
-    {link.name}
-  </a>
-);
+const isActive = (pathname, url) => pathname === url || pathname === `${url}/`;
 
 const NavBar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const router = useRouter();
+  const pathname = usePathname() || "/";
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 20);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
+
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b ${scrolled ? 'bg-void/80 backdrop-blur-md border-brand-cyan/15 py-3' : 'bg-transparent border-transparent py-5'}`}>
-      <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
+    <nav
+      aria-label="Main"
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${
+        scrolled || isOpen ? "border-line bg-ink/80 py-3 backdrop-blur-md" : "border-transparent bg-transparent py-5"
+      }`}
+    >
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between px-6 md:px-14">
+        <Link href="/" className="flex items-center gap-3" aria-label="NetSepio home">
+          <img src="/images/Logo.png" alt="NetSepio Logo" className="h-9 w-9" />
+          <img src="/assets/NetSepio.svg" alt="NetSepio" className="h-5 md:h-6" />
+        </Link>
 
-        <div
-          className="flex items-center gap-3 cursor-pointer group"
-          onClick={() => router.push("/")}
+        <ul className="hidden items-center gap-10 md:flex">
+          {NAV_LINKS.map((link) => {
+            const active = !link.external && isActive(pathname, link.url);
+            return (
+              <li key={link.name}>
+                <a
+                  href={link.url}
+                  target={link.external ? "_blank" : undefined}
+                  rel={link.external ? "noreferrer" : undefined}
+                  aria-current={active ? "page" : undefined}
+                  className={`group relative font-mono text-[13px] uppercase tracking-[0.16em] transition-colors ${
+                    active ? "text-white" : "text-fog hover:text-white"
+                  }`}
+                >
+                  {link.name}
+                  <span
+                    className={`absolute -bottom-2 left-0 h-px bg-brand-cyan transition-all duration-300 ${
+                      active ? "w-full" : "w-0 group-hover:w-full"
+                    }`}
+                  />
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+
+        <button
+          type="button"
+          onClick={() => setIsOpen((open) => !open)}
+          aria-expanded={isOpen}
+          aria-controls="mobile-menu"
+          className="min-h-[44px] rounded-full border border-white/20 px-5 font-mono text-xs uppercase tracking-[0.2em] text-white md:hidden"
         >
-          <img
-            src="/images/Logo.png"
-            alt="NetSepio Logo"
-            className="h-9 w-9 md:h-10 md:w-10 group-hover:drop-shadow-[0_0_12px_rgba(8,217,197,0.7)] transition-all duration-300"
-          />
-          <img
-            src="/assets/NetSepio.svg"
-            alt="NetSepio Text"
-            className="h-5 md:h-6"
-          />
-        </div>
-
-        {/* Desktop links */}
-        <div className="hidden lg:flex items-center gap-8">
-          {links.map((link) => (
-            <NavLink key={link.name} link={link} />
-          ))}
-          <div className="pl-6 border-l border-white/10">
-            <StatusDot>Online</StatusDot>
-          </div>
-        </div>
-
-        {/* Mobile menu */}
-        <div className="relative lg:hidden">
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="px-5 py-2 border border-brand-cyan/30 bg-brand-cyan/5 text-brand-cyan font-mono text-xs uppercase tracking-[0.2em] hover:bg-brand-cyan/15 transition-all duration-300"
-          >
-            {isOpen ? '[ Close ]' : '[ Menu ]'}
-          </button>
-
-          <AnimatePresence>
-            {isOpen && (
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 10 }}
-                transition={{ duration: 0.2 }}
-                className="absolute right-0 mt-3 w-60 hud-panel-solid overflow-hidden shadow-2xl shadow-brand-cyan/10"
-              >
-                <div className="py-2">
-                  {links.map((link) => (
-                    <NavLink
-                      key={link.name}
-                      link={link}
-                      mobile
-                      onClick={() => setIsOpen(false)}
-                    />
-                  ))}
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-
+          {isOpen ? "Close" : "Menu"}
+        </button>
       </div>
+
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            id="mobile-menu"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-x-0 bottom-0 top-[68px] bg-ink px-6 pt-10 md:hidden"
+          >
+            <ul className="flex flex-col gap-4">
+              {NAV_LINKS.map((link, i) => (
+                <motion.li
+                  key={link.name}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.05 * i }}
+                >
+                  <a
+                    href={link.url}
+                    target={link.external ? "_blank" : undefined}
+                    rel={link.external ? "noreferrer" : undefined}
+                    onClick={() => setIsOpen(false)}
+                    className="block font-display text-6xl uppercase text-white"
+                  >
+                    {link.name}
+                  </a>
+                </motion.li>
+              ))}
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 };

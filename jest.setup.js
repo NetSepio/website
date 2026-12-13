@@ -30,3 +30,6 @@ if (!window.matchMedia) {
     dispatchEvent: () => false,
   });
 }
+
+// jsdom has no 2D canvas; the animated visuals bail out cleanly when getContext returns null.
+HTMLCanvasElement.prototype.getContext = () => null;

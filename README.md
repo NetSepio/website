@@ -1,51 +1,66 @@
-# NetSepio Website
+# NetSepio
 
-The official website for **NetSepio**, a sovereignty stack for the open internet. NetSepio builds three privacy-first platforms, each with its own site:
+Source for [netsepio.com](https://netsepio.com), the home of NetSepio.
 
-- **[Erebrus](https://erebrus.io/)** — private connectivity (VPN), local file sharing (Drop), private AI, and DNS/network protection (Firewall).
-- **[ClawBrick](https://clawbrick.com/)** — Agentic as a Service: pre-built AI agents for every kind of business.
-- **[Sotreus](https://sotreus.com/)** — personal electronic situational awareness.
+**Sovereignty is not a feature. It is the foundation.**
 
-## 🚀 Tech Stack
+- **Mission:** NetSepio exists to return agency to the people who use the network.
+- **Vision:** An internet where privacy is the default, security can be verified, and every person stays sovereign over their connection and data.
 
-This project was recently migrated from Create React App to a modern static **Next.js** architecture, featuring advanced UI/UX modernization.
+Everything NetSepio builds rests on three commitments: **sovereignty**, **security** and **privacy**.
 
-- **Framework**: [Next.js](https://nextjs.org/) (App Router)
-- **Styling**: Vanilla [Tailwind CSS](https://tailwindcss.com/)
-- **Animations**: [Framer Motion](https://www.framer.com/motion/)
-- **Interactive Backgrounds**: [tsParticles](https://particles.js.org/)
-- **Package Manager**: [pnpm](https://pnpm.io/)
+## Products
 
-## ✨ Key Features
+### Erebrus: private connectivity, post-quantum ready
 
-- **Sci-Fi HUD Aesthetics**: Teal-on-void "command console" theme — sharp-cornered HUD panels with corner brackets, blueprint grids, CRT scanlines, radar sweeps, and terminal-style mono microcopy.
-- **Typography**: Space Grotesk headings, JetBrains Mono labels, Inter body (all self-hosted via Fontsource).
-- **Advanced UI Interactions**:
-  - Mouse-reactive dynamic particle constellation networks.
-  - Hacker-style "Decrypt Sequence" text scramble effects on headlines.
-  - Subtle cinematic film grain overlay applied globally.
-  - Angular clip-path buttons, animated scan beams, and blinking status indicators.
-- **Statically Exported**: Configured as a fully static SPA (`output: 'export'`) for seamless decentralised and static web hosting.
+Erebrus is a privacy toolkit on a community-run node network. It has four tools:
 
-## 🛠️ Getting Started
+- **VPN:** connect through nodes you choose or run yourself.
+- **Firewall:** block threats and trackers before they load.
+- **Drop:** share files directly, without a cloud.
+- **Private AI:** run AI on hardware you trust.
 
-### Prerequisites
-Make sure you have Node.js and `pnpm` (version 10+) installed.
+The Erebrus app for Android and iPhone protects each VPN tunnel key with post-quantum encryption (ML-KEM-768 + X25519), on nodes marked PQ-capable. Traffic recorded today can't be decrypted later.
+
+- Learn more: [netsepio.com/erebrus](https://netsepio.com/erebrus) · [erebrus.io](https://erebrus.io/)
+- Get the app: [Google Play](https://play.google.com/store/apps/details?id=com.erebrus.vpn) · [iPhone (TestFlight)](https://testflight.apple.com/join/URzZf6JH)
+- Docs: [docs.netsepio.com/erebrus](https://docs.netsepio.com/erebrus/)
+- Source: [github.com/NetSepio/erebrus](https://github.com/NetSepio/erebrus)
+
+### Sotreus: protect the self, perceive the world
+
+Sotreus is a private instrument for the space around you. It's an Android app, with a pocket Edge companion, that:
+
+- shows what nearby electronics are broadcasting;
+- remembers what you have encountered before;
+- adds airspace and orbital context.
+
+It answers five questions: what is here, what is familiar, what changed, what you have seen before, and what is around or above you.
+
+- Learn more: [netsepio.com/sotreus](https://netsepio.com/sotreus) · [sotreus.com](https://sotreus.com/)
+- Get the app: [Download for Android](https://sotreus.com/#download)
+- Source: [github.com/NetSepio/sotreus](https://github.com/NetSepio/sotreus)
+
+## Documentation
+
+Guides for every product live at [docs.netsepio.com](https://docs.netsepio.com/latest).
+
+## Community
+
+- Newsletter: [netsepio.substack.com](https://netsepio.substack.com/)
+- Discord: [discordapp.com/invite/5uaFhNpRF6](https://discordapp.com/invite/5uaFhNpRF6)
+- Telegram: [t.me/NetSepio](https://t.me/NetSepio)
+- X: [@netsepio](https://x.com/netsepio)
+- LinkedIn: [NetSepio](https://www.linkedin.com/company/netsepio/)
+
+## Contributing
+
+Found a typo, a broken link or something that reads wrong? Please [open an issue](https://github.com/NetSepio/website/issues) or send a pull request.
+
+To preview the site on your machine, you need Node.js and [pnpm](https://pnpm.io/) 10 or later:
 
 ```bash
-# Install dependencies
 pnpm install
-
-# Start the local development server at http://localhost:3000
-pnpm dev
+pnpm dev     # opens at http://localhost:3000
+pnpm test    # runs the test suite
 ```
-
-### Building for Production
-```bash
-# Outputs static files to the /out directory
-pnpm build
-```
-
-## 🌐 Deployment
-
-This project utilizes GitHub Actions (`.github/workflows/deploy.yml`) to automatically build and deploy the statically exported `out` directory to **GitHub Pages** whenever changes are pushed to the `main` branch.

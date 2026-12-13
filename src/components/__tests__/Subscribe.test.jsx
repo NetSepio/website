@@ -11,22 +11,17 @@ describe('Subscribe', () => {
     expect(link).toHaveAttribute('rel', 'noreferrer');
   });
 
-  it('renders the Discord and Telegram community links', () => {
+  it('renders the community channels', () => {
     render(<Subscribe />);
-    expect(screen.getByRole('link', { name: /Discord/i })).toHaveAttribute(
-      'href',
-      'https://discordapp.com/invite/5uaFhNpRF6'
-    );
-    expect(screen.getByRole('link', { name: /Telegram/i })).toHaveAttribute(
-      'href',
-      'https://t.me/NetSepio'
-    );
+    expect(screen.getByRole('link', { name: /Discord/i })).toHaveAttribute('href', 'https://discordapp.com/invite/5uaFhNpRF6');
+    expect(screen.getByRole('link', { name: /Telegram/i })).toHaveAttribute('href', 'https://t.me/NetSepio');
+    expect(screen.getByRole('link', { name: /^X/ })).toHaveAttribute('href', 'https://x.com/netsepio');
   });
 
-  it('renders the community section heading', () => {
+  it('names only Erebrus and Sotreus', () => {
     render(<Subscribe />);
-    expect(
-      screen.getByRole('heading', { name: /Join Our Community/i })
-    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Build the sovereign internet/i })).toBeInTheDocument();
+    expect(screen.getByText(/Erebrus and Sotreus/)).toBeInTheDocument();
+    expect(screen.queryByText(/ClawBrick/i)).not.toBeInTheDocument();
   });
 });

@@ -1,14 +1,10 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import MissionPage from '../mission/page';
+import { metadata } from '../mission/layout';
 
-const pushMock = jest.fn();
 jest.mock('next/navigation', () => ({
-  useRouter: () => ({ push: pushMock }),
-}));
-
-jest.mock('react-intersection-observer', () => ({
-  useInView: () => ({ ref: jest.fn(), inView: false }),
+  usePathname: () => '/mission',
 }));
 
 jest.mock('next/link', () => {
@@ -22,32 +18,33 @@ jest.mock('next/link', () => {
 });
 
 describe('MissionPage', () => {
+  it('opens with the mission headline', () => {
+    render(<MissionPage />);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/Sovereignty is not a feature/);
+  });
+
+  it('states the mission and the vision', () => {
+    render(<MissionPage />);
+    expect(screen.getByLabelText(/return agency to the people who use the network/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/privacy is the default/i)).toBeInTheDocument();
+  });
+
   it('renders all six operating principles', () => {
     render(<MissionPage />);
-    const titles = [
-      'Privacy by default',
-      'Local-first',
-      'Censorship-resistant',
-      'User-owned',
-      'Resilient by design',
-      'Open by conviction',
-    ];
-    titles.forEach((title) => {
-      expect(
-        screen.getByRole('heading', { name: title })
-      ).toBeInTheDocument();
+    ['Privacy by default', 'Local-first', 'Censorship-resistant', 'User-owned', 'Resilient by design', 'Open by conviction'].forEach((title) => {
+      expect(screen.getByRole('heading', { name: title })).toBeInTheDocument();
     });
   });
 
-  it('renders a pillar for each platform', () => {
-    render(<MissionPage />);
-    ['CONNECT', 'AUTOMATE', 'SENSE'].forEach((label) => {
-      expect(screen.getByText(label)).toBeInTheDocument();
-    });
+  it('presents only Erebrus and Sotreus', () => {
+    const { container } = render(<MissionPage />);
+    expect(screen.getByRole('link', { name: /Explore Erebrus/ })).toHaveAttribute('href', '/erebrus');
+    expect(screen.getByRole('link', { name: /Explore Sotreus/ })).toHaveAttribute('href', '/sotreus');
+    expect(container).not.toHaveTextContent(/ClawBrick|Genevieve/i);
   });
 
-  it('renders the operating principles section tag', () => {
-    render(<MissionPage />);
-    expect(screen.getByText(/OPERATING_PRINCIPLES/i)).toBeInTheDocument();
+  it('has its own Open Graph card', () => {
+    expect(metadata.alternates.canonical).toBe('/mission');
+    expect(metadata.openGraph.images[0].url).toBe('/images/og/mission.png');
   });
 });

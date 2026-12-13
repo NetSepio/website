@@ -16,59 +16,44 @@ describe('Footer', () => {
   it('renders the current year in the copyright line', () => {
     render(<Footer />);
     const year = new Date().getFullYear();
-    expect(
-      screen.getByText(new RegExp(`${year}`))
-    ).toBeInTheDocument();
+    expect(screen.getByText(new RegExp(`${year}`))).toBeInTheDocument();
   });
 
-  it('renders the About section links with correct paths', () => {
+  it('links Erebrus and Sotreus to their pages on netsepio.com', () => {
     render(<Footer />);
-    expect(screen.getByRole('link', { name: /Mission/ })).toHaveAttribute(
-      'href',
-      '/mission'
-    );
-    expect(screen.getByRole('link', { name: /Privacy Policy/ })).toHaveAttribute(
-      'href',
-      '/privacy.html'
-    );
-    expect(screen.getByRole('link', { name: /Terms of Use/ })).toHaveAttribute(
-      'href',
-      '/terms.html'
-    );
+    expect(screen.getByRole('link', { name: 'Erebrus' })).toHaveAttribute('href', '/erebrus');
+    expect(screen.getByRole('link', { name: 'Sotreus' })).toHaveAttribute('href', '/sotreus');
+    expect(screen.queryByText(/ClawBrick/i)).not.toBeInTheDocument();
   });
 
-  it('links every product to its own site in a new tab', () => {
+  it('opens Docs in a new tab', () => {
     render(<Footer />);
-    const products = {
-      Erebrus: 'https://erebrus.io/',
-      ClawBrick: 'https://clawbrick.com/',
-      Sotreus: 'https://sotreus.com/',
+    const docs = screen.getByRole('link', { name: 'Docs' });
+    expect(docs).toHaveAttribute('href', 'https://docs.netsepio.com/latest');
+    expect(docs).toHaveAttribute('target', '_blank');
+  });
+
+  it('renders the company links without a target', () => {
+    render(<Footer />);
+    expect(screen.getByRole('link', { name: 'Mission' })).toHaveAttribute('href', '/mission');
+    expect(screen.getByRole('link', { name: 'Mission' })).not.toHaveAttribute('target');
+    expect(screen.getByRole('link', { name: 'Privacy Policy' })).toHaveAttribute('href', '/privacy.html');
+    expect(screen.getByRole('link', { name: 'Terms of Use' })).toHaveAttribute('href', '/terms.html');
+  });
+
+  it('renders all five labelled social links opening in a new tab', () => {
+    render(<Footer />);
+    const socials = {
+      X: 'https://x.com/netsepio',
+      Discord: 'https://discordapp.com/invite/5uaFhNpRF6',
+      Telegram: 'https://t.me/NetSepio',
+      GitHub: 'https://github.com/Netsepio',
+      LinkedIn: 'https://www.linkedin.com/company/netsepio/',
     };
-    for (const [name, url] of Object.entries(products)) {
-      const link = screen.getByRole('link', { name: new RegExp(`${name}$`) });
+    for (const [name, url] of Object.entries(socials)) {
+      const link = screen.getByRole('link', { name });
       expect(link).toHaveAttribute('href', url);
       expect(link).toHaveAttribute('target', '_blank');
-      expect(link).toHaveAttribute('rel', 'noreferrer');
     }
-  });
-
-  it('leaves internal links without a target', () => {
-    render(<Footer />);
-    expect(screen.getByRole('link', { name: /Mission/ })).not.toHaveAttribute('target');
-  });
-
-  it('renders all five social media links opening in a new tab', () => {
-    render(<Footer />);
-    const socialUrls = [
-      'https://t.me/NetSepio',
-      'https://github.com/Netsepio',
-      'https://discordapp.com/invite/5uaFhNpRF6',
-      'https://www.linkedin.com/company/netsepio/',
-      'https://x.com/netsepio',
-    ];
-    const hrefs = screen
-      .getAllByRole('link')
-      .map((a) => a.getAttribute('href'));
-    socialUrls.forEach((url) => expect(hrefs).toContain(url));
   });
 });

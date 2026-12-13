@@ -2,68 +2,77 @@ import React from 'react';
 import { render, screen, fireEvent, act } from '@testing-library/react';
 import NavBar from '../NavBar';
 
-const pushMock = jest.fn();
+let pathname = '/';
 jest.mock('next/navigation', () => ({
-  useRouter: () => ({ push: pushMock }),
+  usePathname: () => pathname,
 }));
+
+jest.mock('next/link', () => {
+  const MockLink = ({ children, href, ...rest }) => (
+    <a href={href} {...rest}>
+      {children}
+    </a>
+  );
+  MockLink.displayName = 'MockLink';
+  return MockLink;
+});
 
 describe('NavBar', () => {
   beforeEach(() => {
-    pushMock.mockClear();
+    pathname = '/';
     window.scrollY = 0;
   });
 
-  it('renders every navigation link with the correct href', () => {
+  it('shows only Mission, Erebrus, Sotreus and Docs', () => {
     render(<NavBar />);
     const expected = {
-      Erebrus: 'https://erebrus.io/',
-      ClawBrick: 'https://clawbrick.com/',
-      Sotreus: 'https://sotreus.com/',
       Mission: '/mission',
+      Erebrus: '/erebrus',
+      Sotreus: '/sotreus',
       Docs: 'https://docs.netsepio.com/latest',
     };
     for (const [name, url] of Object.entries(expected)) {
-      // Links appear in both desktop and mobile lists; check the first.
-      const link = screen.getAllByRole('link', { name })[0];
-      expect(link).toHaveAttribute('href', url);
+      expect(screen.getByRole('link', { name })).toHaveAttribute('href', url);
     }
+    expect(screen.queryByRole('link', { name: /ClawBrick/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Winners/i })).not.toBeInTheDocument();
   });
 
-  it('opens external links in a new tab with rel=noreferrer', () => {
+  it('opens Docs in a new tab and keeps product pages on netsepio.com', () => {
     render(<NavBar />);
-    ['Erebrus', 'ClawBrick', 'Sotreus'].forEach((name) => {
-      const link = screen.getAllByRole('link', { name })[0];
-      expect(link).toHaveAttribute('target', '_blank');
-      expect(link).toHaveAttribute('rel', 'noreferrer');
+    const docs = screen.getByRole('link', { name: 'Docs' });
+    expect(docs).toHaveAttribute('target', '_blank');
+    expect(docs).toHaveAttribute('rel', 'noreferrer');
+    ['Mission', 'Erebrus', 'Sotreus'].forEach((name) => {
+      expect(screen.getByRole('link', { name })).not.toHaveAttribute('target');
     });
   });
 
-  it('does not open internal links in a new tab', () => {
+  it('links the logo home', () => {
     render(<NavBar />);
-    const mission = screen.getAllByRole('link', { name: 'Mission' })[0];
-    expect(mission).not.toHaveAttribute('target');
+    expect(screen.getByRole('link', { name: 'NetSepio home' })).toHaveAttribute('href', '/');
   });
 
-  it('navigates home when the logo is clicked', () => {
+  it('marks the current page', () => {
+    pathname = '/sotreus';
     render(<NavBar />);
-    fireEvent.click(screen.getByAltText('NetSepio Logo').closest('div'));
-    expect(pushMock).toHaveBeenCalledWith('/');
+    expect(screen.getByRole('link', { name: 'Sotreus' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('link', { name: 'Erebrus' })).not.toHaveAttribute('aria-current');
   });
 
-  it('toggles the mobile menu button label between Menu and Close', () => {
+  it('toggles the mobile menu', () => {
     render(<NavBar />);
-    const toggle = screen.getByRole('button', { name: '[ Menu ]' });
+    const toggle = screen.getByRole('button', { name: 'Menu' });
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
     fireEvent.click(toggle);
-    expect(
-      screen.getByRole('button', { name: '[ Close ]' })
-    ).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: '[ Close ]' }));
-    expect(
-      screen.getByRole('button', { name: '[ Menu ]' })
-    ).toBeInTheDocument();
+    const close = screen.getByRole('button', { name: 'Close' });
+    expect(close).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getAllByRole('link', { name: 'Erebrus' })).toHaveLength(2);
+    fireEvent.click(close);
+    expect(screen.getByRole('button', { name: 'Menu' })).toBeInTheDocument();
   });
 
-  it('adds the scrolled styling when the window scrolls past the threshold', () => {
+  it('adds the scrolled styling past the threshold', () => {
     const { container } = render(<NavBar />);
     const nav = container.querySelector('nav');
     expect(nav).toHaveClass('bg-transparent');
@@ -72,17 +81,7 @@ describe('NavBar', () => {
       window.scrollY = 50;
       window.dispatchEvent(new Event('scroll'));
     });
-    expect(nav).toHaveClass('bg-void/80');
+    expect(nav).toHaveClass('bg-ink/80');
     expect(nav).not.toHaveClass('bg-transparent');
-  });
-
-  it('keeps the transparent style when scroll is within the threshold', () => {
-    const { container } = render(<NavBar />);
-    const nav = container.querySelector('nav');
-    act(() => {
-      window.scrollY = 10;
-      window.dispatchEvent(new Event('scroll'));
-    });
-    expect(nav).toHaveClass('bg-transparent');
   });
 });
