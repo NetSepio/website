@@ -10,6 +10,7 @@ module.exports = {
       fontFamily: {
         sans: ['Inter', 'sans-serif'],
         heading: ['"Space Grotesk"', 'sans-serif'],
+        display: ['Anton', 'Impact', '"Arial Narrow"', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
       },
       colors: {
@@ -20,6 +21,25 @@ module.exports = {
           dark: '#040a20',
         },
         void: '#020608',
+        ink: {
+          DEFAULT: '#040915',
+          2: '#071022',
+          3: '#0B1730',
+        },
+        line: '#16263A',
+        fog: '#A3B3C2',
+        erebrus: {
+          DEFAULT: '#FF6B35',
+          hi: '#FF8A5C',
+          tint: '#E7C9BA',
+        },
+        sotreus: {
+          DEFAULT: '#F2B33D',
+          network: '#6CB8F0',
+          predicted: '#B9A6FF',
+          bone: '#E9E6DF',
+          tint: '#E9E1C8',
+        },
         panel: '#060f14',
         neon: '#00ffe1',
         ember: '#ffb454',

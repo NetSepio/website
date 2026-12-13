@@ -1,14 +1,9 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
-import Home from '../page';
+import Home, { metadata } from '../page';
 
-const pushMock = jest.fn();
 jest.mock('next/navigation', () => ({
-  useRouter: () => ({ push: pushMock }),
-}));
-
-jest.mock('react-intersection-observer', () => ({
-  useInView: () => ({ ref: jest.fn(), inView: false }),
+  usePathname: () => '/',
 }));
 
 jest.mock('next/link', () => {
@@ -21,49 +16,57 @@ jest.mock('next/link', () => {
   return MockLink;
 });
 
-// tsparticles is heavy and relies on canvas APIs jsdom lacks.
-jest.mock('../../components/ParticleNetwork', () => {
-  const MockParticleNetwork = () => <div data-testid="particle-network" />;
-  MockParticleNetwork.displayName = 'MockParticleNetwork';
-  return MockParticleNetwork;
-});
-
 describe('Home page', () => {
-  it('renders the hero headline', () => {
+  it('leads with the three pillars as the hero headline', () => {
     render(<Home />);
-    expect(
-      screen.getByRole('heading', { level: 1, name: /Sovereignty/i })
-    ).toBeInTheDocument();
+    const h1 = screen.getByRole('heading', { level: 1 });
+    expect(h1).toHaveTextContent(/Sovereignty/);
+    expect(h1).toHaveTextContent(/Security/);
+    expect(h1).toHaveTextContent(/Privacy/);
   });
 
-  it('composes the main landing sections', () => {
+  it('states the mission before the products, then Winners', () => {
     render(<Home />);
-    // Section headings contributed by the composed components.
-    expect(
-      screen.getByRole('heading', { name: /Tools to Own Your/i })
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole('heading', { name: /Join the Winners/i })
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole('heading', { name: /Infrastructure For/i })
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole('heading', { name: /Join Our Community/i })
-    ).toBeInTheDocument();
+    const order = [
+      screen.getByRole('heading', { name: /Our mission and vision/i }),
+      screen.getByRole('heading', { name: /Private connectivity/i }),
+      screen.getByRole('heading', { name: /Protect the self/i }),
+      screen.getByRole('heading', { name: /Join the Winners/i }),
+    ];
+    for (let i = 1; i < order.length; i++) {
+      expect(order[i - 1].compareDocumentPosition(order[i]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    }
   });
 
-  it('places the platforms before the field log and ethos', () => {
+  it('shows the mission and the vision statements', () => {
     render(<Home />);
-    const order = [/Tools to Own Your/i, /Join the Winners/i, /Infrastructure For/i].map(
-      (name) => screen.getByRole('heading', { name })
-    );
-    expect(order[0].compareDocumentPosition(order[1]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(order[1].compareDocumentPosition(order[2]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByLabelText(/return agency to the people who use the network/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/privacy is the default, security can be verified/i)).toBeInTheDocument();
   });
 
-  it('renders inside a main landmark', () => {
+  it('keeps Erebrus tool details inside the Erebrus section', () => {
     const { container } = render(<Home />);
-    expect(container.querySelector('main')).toBeInTheDocument();
+    const erebrus = container.querySelector('#erebrus');
+    ['VPN', 'Firewall', 'Drop', 'Private AI'].forEach((tool) => {
+      expect(erebrus).toHaveTextContent(tool);
+    });
+    expect(container.querySelector('#sotreus')).not.toHaveTextContent(/Firewall/);
+  });
+
+  it('links each product to its own page on netsepio.com', () => {
+    render(<Home />);
+    expect(screen.getByRole('link', { name: /Explore Erebrus/i })).toHaveAttribute('href', '/erebrus');
+    expect(screen.getByRole('link', { name: /Explore Sotreus/i })).toHaveAttribute('href', '/sotreus');
+  });
+
+  it('no longer mentions ClawBrick', () => {
+    const { container } = render(<Home />);
+    expect(container).not.toHaveTextContent(/ClawBrick/i);
+  });
+
+  it('has its own canonical URL and Open Graph card', () => {
+    expect(metadata.alternates.canonical).toBe('/');
+    expect(metadata.openGraph.images[0].url).toBe('/images/og/home.png');
+    expect(metadata.twitter.card).toBe('summary_large_image');
   });
 });

@@ -1,218 +1,170 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
+import { FiArrowRight } from 'react-icons/fi';
 import NavBar from '../../components/NavBar';
 import Footer from '../../components/Footer';
-import ScrambleText from '../../components/ScrambleText';
-import { Corners, MonoTag, RuleTag } from '../../components/hud';
-import { revealUp, viewportOnce } from '../../lib/motion';
+import Subscribe from '../../components/Subscribe';
+import NetworkGlobe from '../../components/visuals/NetworkGlobe';
+import { Eyebrow, ScrubText, reveal } from '../../components/ui';
+import { HEADLINE, MISSION, PILLARS, VISION } from '../../lib/site';
 
 const principles = [
     {
-        code: 'P.01',
+        pillar: 'Privacy',
         title: 'Privacy by default',
         text: 'Privacy is not a premium tier or a checkbox. Every tool we build starts private and stays private.',
     },
     {
-        code: 'P.02',
+        pillar: 'Privacy',
         title: 'Local-first',
         text: 'Data that can stay on your device should stay on your device. The cloud is an option, never a requirement.',
     },
     {
-        code: 'P.03',
+        pillar: 'Sovereignty',
         title: 'Censorship-resistant',
-        text: 'Access to the open internet should not depend on the permission of any government, ISP, or platform.',
+        text: 'Access to the open internet should not depend on the permission of any government, ISP or platform.',
     },
     {
-        code: 'P.04',
+        pillar: 'Sovereignty',
         title: 'User-owned',
         text: 'Your connection, your files, your knowledge, your intelligence. Ownership is the product, not the user.',
     },
     {
-        code: 'P.05',
+        pillar: 'Security',
         title: 'Resilient by design',
-        text: 'Decentralized infrastructure with no single choke point to block, surveil, breach, or switch off.',
+        text: 'Decentralized infrastructure with no single choke point to block, surveil, breach or switch off.',
     },
     {
-        code: 'P.06',
+        pillar: 'Security',
         title: 'Open by conviction',
-        text: 'We build in the open and answer to our users — not to advertisers, data brokers, or gatekeepers.',
+        text: 'We build in the open and answer to our users, not to advertisers, data brokers or gatekeepers.',
     },
 ];
 
-const pillars = [
-    { label: 'CONNECT', text: 'Erebrus — private, censorship-resistant connectivity, DNS protection, local file sharing, and private AI on decentralized DePIN infrastructure.' },
-    { label: 'AUTOMATE', text: 'ClawBrick — Agentic as a Service: pre-built AI agents that give any business an always-on team, on-premises when it matters.' },
-    { label: 'SENSE', text: 'Sotreus — a private instrument that shows what nearby electronics are broadcasting and remembers what you have encountered.' },
+const products = [
+    {
+        name: 'Erebrus',
+        href: '/erebrus',
+        color: 'text-erebrus',
+        border: 'hover:border-erebrus/60',
+        role: 'Connect',
+        text: 'Private, censorship-resistant connectivity on a community-run node network, post-quantum ready, with DNS protection, local-first file sharing and private AI.',
+    },
+    {
+        name: 'Sotreus',
+        href: '/sotreus',
+        color: 'text-sotreus',
+        border: 'hover:border-sotreus/60',
+        role: 'Sense',
+        text: 'A private instrument for the signals around you, which keeps what it sees on your device, not in someone else’s cloud.',
+    },
 ];
 
 export default function MissionPage() {
     return (
-        <div className="min-h-screen bg-void relative">
-            <div className="absolute inset-0 bg-hud-grid-fine opacity-40 pointer-events-none"></div>
+        <>
             <NavBar />
+            <main className="min-h-screen w-full overflow-x-clip bg-ink">
+                <section aria-labelledby="mission-hero" className="bg-ink-radial relative overflow-hidden">
+                    <div aria-hidden="true" className="absolute -right-[40%] top-10 h-[560px] w-[120%] opacity-50 md:-right-[12%] md:top-0 md:h-full md:w-[60%] md:opacity-80">
+                        <NetworkGlobe anchorX={0.55} anchorY={0.5} scale={0.4} />
+                    </div>
+                    <div className="relative mx-auto flex max-w-[1440px] flex-col justify-end px-6 pb-20 pt-40 md:min-h-[88vh] md:px-14 md:pb-24">
+                        <Eyebrow>Our mission</Eyebrow>
+                        <h1 id="mission-hero" className="mt-6 max-w-6xl font-display text-[clamp(56px,9.6vw,150px)] uppercase leading-[0.86]">
+                            {HEADLINE[0]} <span className="footage-text">{HEADLINE[1]}</span>
+                        </h1>
+                        <p className="mt-8 max-w-2xl text-xl leading-relaxed text-fog">
+                            Sovereignty, security and privacy for the people who use the open internet.
+                        </p>
+                    </div>
+                </section>
 
-            <main className="max-w-7xl mx-auto px-6 pt-36 pb-24 relative z-10">
+                <section aria-labelledby="statements-title" className="px-6 py-28 md:px-14 md:py-40">
+                    <div className="mx-auto max-w-[1440px]">
+                        <h2 id="statements-title" className="sr-only">Mission and vision</h2>
+                        <div className="grid gap-6 md:grid-cols-[220px_1fr] md:gap-12">
+                            <Eyebrow>Mission</Eyebrow>
+                            <ScrubText text={MISSION} className="max-w-5xl text-4xl font-semibold leading-[1.05] tracking-tight md:text-7xl" />
+                        </div>
+                        <div className="mt-20 grid gap-6 md:mt-28 md:grid-cols-[220px_1fr] md:gap-12">
+                            <Eyebrow>Vision</Eyebrow>
+                            <ScrubText text={VISION} className="max-w-4xl text-2xl leading-snug tracking-tight md:text-4xl" />
+                        </div>
+                    </div>
+                </section>
 
-                {/* Header */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="text-center mb-20"
-                >
-                    <MonoTag className="mb-6">MISSION_BRIEF <span className="text-brand-cyan/40">{"//"}</span> NETSEPIO</MonoTag>
-                    <h1 className="font-heading text-4xl md:text-6xl font-bold text-white mb-8 tracking-tight uppercase leading-tight">
-                        Sovereignty Is Not A Feature.<br />
-                        <span className="text-gradient text-glow"><ScrambleText text="It Is The Foundation." /></span>
-                    </h1>
-                    <p className="text-xl md:text-2xl font-medium text-gray-300 leading-relaxed max-w-4xl mx-auto">
-                        Privacy, sovereignty, and individual agency for the open internet.
-                    </p>
-                </motion.div>
-
-                {/* Manifesto */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-28">
-                    <motion.div
-                        initial={{ opacity: 0, x: -30 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.2 }}
-                        className="space-y-6 text-lg text-gray-400 leading-relaxed"
-                    >
-                        <div className="relative border-l-2 border-brand-cyan bg-brand-cyan/5 py-5 pl-6 pr-4">
-                            <p className="text-xl text-white font-medium">
-                                The internet made a promise: open access, free expression,
-                                and a level field for anyone with a connection. That promise
-                                is being repossessed — by surveillance economics, platform
-                                gatekeepers, and infrastructure with a single off switch.
+                <section aria-labelledby="manifesto-title" className="border-y border-line bg-ink-2/50 px-6 py-28 md:px-14 md:py-40">
+                    <div className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
+                        <h2 id="manifesto-title" className="font-display text-6xl uppercase leading-[0.9] md:text-8xl">
+                            The promise is being <span className="text-brand-cyan">repossessed.</span>
+                        </h2>
+                        <motion.div {...reveal} className="space-y-6 text-lg leading-relaxed text-fog md:text-xl">
+                            <p className="text-white">
+                                The internet made a promise: open access, free expression, and a level field for anyone with a connection. That
+                                promise is being repossessed by surveillance economics, platform gatekeepers, and infrastructure with a single off
+                                switch.
                             </p>
+                            <p>
+                                NetSepio exists to return agency to the people who use the network. We build privacy-first, censorship-resistant
+                                tools that put your connection, your data and your awareness of the world around you back under your control.
+                            </p>
+                            <p>
+                                Erebrus delivers private, resilient connectivity through decentralized infrastructure, post-quantum ready, along
+                                with DNS protection, local-first file sharing and private AI. Sotreus
+                                extends that sovereignty to the physical world: a private instrument for the signals around you.
+                            </p>
+                        </motion.div>
+                    </div>
+                </section>
+
+                <section aria-labelledby="build-title" className="px-6 py-28 md:px-14 md:py-40">
+                    <div className="mx-auto max-w-[1440px]">
+                        <Eyebrow>What we build</Eyebrow>
+                        <h2 id="build-title" className="mt-5 font-display text-6xl uppercase leading-[0.9] md:text-8xl">Two products. One promise.</h2>
+                        <div className="mt-14 grid gap-4 md:grid-cols-2">
+                            {products.map((product) => (
+                                <Link
+                                    key={product.name}
+                                    href={product.href}
+                                    className={`group flex min-h-[320px] flex-col rounded-3xl border border-line p-8 transition-colors md:p-10 ${product.border}`}
+                                >
+                                    <span className="eyebrow text-fog">{product.role}</span>
+                                    <span className={`mt-auto font-display text-7xl uppercase md:text-8xl ${product.color}`}>{product.name}</span>
+                                    <p className="mt-4 max-w-lg leading-relaxed text-fog">{product.text}</p>
+                                    <span className="mt-6 inline-flex items-center gap-2 font-semibold text-white">
+                                        Explore {product.name} <FiArrowRight className="transition-transform group-hover:translate-x-1" />
+                                    </span>
+                                </Link>
+                            ))}
                         </div>
-                        <p>
-                            NetSepio exists to return agency to the people who use the
-                            network. We build a sovereignty stack: privacy-first,
-                            censorship-resistant tools that put your connection, your
-                            data, your business, and your awareness of the world
-                            around you back under your control.
-                        </p>
-                        <p>
-                            Erebrus delivers private, resilient connectivity through
-                            decentralized DePIN infrastructure — encrypted routes with no
-                            central choke point to block or surveil — along with DNS
-                            protection, local-first file sharing with Drop, and private
-                            AI that runs on hardware you trust.
-                        </p>
-                        <p>
-                            With ClawBrick, sovereignty reaches into how businesses
-                            work: Agentic as a Service that gives any business its own
-                            AI-powered team, with Genevieve keeping sensitive data on
-                            premises. And Sotreus extends it to the physical world — a
-                            private instrument for the signals around you that keeps
-                            what it sees on your device, not in someone else&apos;s cloud.
-                        </p>
-                    </motion.div>
+                    </div>
+                </section>
 
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.97 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: 0.3 }}
-                        className="relative"
-                    >
-                        <div className="absolute inset-0 bg-brand-cyan/15 blur-[100px] rounded-full -z-10"></div>
-                        <div className="hud-panel p-3 relative overflow-hidden scanlines">
-                            <Corners />
-                            <div className="scan-beam"></div>
-                            <img
-                                src="/images/mission.png"
-                                alt="NetSepio Mission"
-                                className="w-full h-auto object-cover"
-                            />
-                            <div className="absolute bottom-5 left-5 font-mono text-[10px] uppercase tracking-[0.25em] text-brand-cyan/70 bg-void/70 px-3 py-1.5 border border-brand-cyan/20">
-                                netsepio://open_internet
-                            </div>
+                <section aria-labelledby="principles-title" className="px-6 pb-28 md:px-14 md:pb-40">
+                    <div className="mx-auto max-w-[1440px]">
+                        <Eyebrow>Operating principles</Eyebrow>
+                        <h2 id="principles-title" className="mt-5 font-display text-6xl uppercase leading-[0.9] md:text-8xl">
+                            {PILLARS.map((p) => p.word).join(' · ')}
+                        </h2>
+                        <div className="mt-14 grid overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-2 lg:grid-cols-3" style={{ gap: '1px' }}>
+                            {principles.map((p, i) => (
+                                <motion.div key={p.title} {...reveal} transition={{ ...reveal.transition, delay: (i % 3) * 0.08 }} className="bg-ink p-8">
+                                    <p className="eyebrow text-brand-cyan">{p.pillar}</p>
+                                    <h3 className="mt-6 text-2xl font-semibold">{p.title}</h3>
+                                    <p className="mt-3 leading-relaxed text-fog">{p.text}</p>
+                                </motion.div>
+                            ))}
                         </div>
-                    </motion.div>
-                </div>
-
-                {/* Product pillars */}
-                <motion.div
-                    {...revealUp}
-                    viewport={viewportOnce}
-                    className="mb-28"
-                >
-                    <RuleTag className="mb-10">
-                        01 <span className="text-brand-cyan/40">{"//"}</span> WHAT_WE_BUILD
-                    </RuleTag>
-
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-6xl mx-auto">
-                        {pillars.map((pillar) => (
-                            <div key={pillar.label} className="hud-panel p-6 relative flex flex-col items-start gap-5 hover:border-brand-cyan/40 transition-colors">
-                                <Corners size="w-2 h-2" className="border-brand-cyan/25" />
-                                <span className="font-mono text-[11px] tracking-[0.25em] text-brand-cyan border border-brand-cyan/25 bg-brand-cyan/5 px-3 py-1.5 shrink-0">
-                                    {pillar.label}
-                                </span>
-                                <p className="text-gray-300 leading-relaxed">{pillar.text}</p>
-                            </div>
-                        ))}
                     </div>
-                </motion.div>
+                </section>
 
-                {/* Principles */}
-                <motion.div
-                    {...revealUp}
-                    viewport={viewportOnce}
-                    className="mb-28"
-                >
-                    <RuleTag className="mb-10">
-                        02 <span className="text-brand-cyan/40">{"//"}</span> OPERATING_PRINCIPLES
-                    </RuleTag>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                        {principles.map((p) => (
-                            <div key={p.code} className="hud-panel p-7 relative group hover:border-brand-cyan/40 transition-colors">
-                                <Corners size="w-2 h-2" className="border-brand-cyan/25" />
-                                <p className="font-mono text-[10px] tracking-[0.3em] text-brand-cyan/60 uppercase mb-3">{p.code}</p>
-                                <h3 className="font-heading font-bold text-white text-lg uppercase tracking-tight mb-3 group-hover:text-brand-cyan transition-colors">
-                                    {p.title}
-                                </h3>
-                                <p className="text-gray-400 text-sm leading-relaxed">{p.text}</p>
-                            </div>
-                        ))}
-                    </div>
-                </motion.div>
-
-                {/* CTA */}
-                <motion.div
-                    {...revealUp}
-                    viewport={viewportOnce}
-                    className="text-center hud-panel-solid p-12 md:p-16 max-w-4xl mx-auto relative overflow-hidden scanlines"
-                >
-                    <Corners />
-                    <div className="scan-beam"></div>
-                    <h2 className="font-heading text-3xl font-bold mb-8 text-white uppercase tracking-tight">
-                        Join Our Community. <span className="text-gradient">Join the Future.</span>
-                    </h2>
-                    <div className="flex flex-col sm:flex-row justify-center gap-5">
-                        <a
-                            href="https://discordapp.com/invite/5uaFhNpRF6"
-                            target="_blank"
-                            rel="noreferrer"
-                            className="btn-hud"
-                        >
-                            Join Discord
-                        </a>
-                        <a
-                            href="https://t.me/NetSepio"
-                            target="_blank"
-                            rel="noreferrer"
-                            className="btn-hud-outline"
-                        >
-                            Join Telegram
-                        </a>
-                    </div>
-                </motion.div>
+                <Subscribe />
             </main>
-
             <Footer />
-        </div>
+        </>
     );
 }

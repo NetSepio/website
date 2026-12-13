@@ -8,6 +8,7 @@ import TermsOfUsePage, { metadata as termsMetadata } from '../terms.html/page';
 const pushMock = jest.fn();
 jest.mock('next/navigation', () => ({
   useRouter: () => ({ push: pushMock }),
+  usePathname: () => '/privacy.html',
 }));
 
 describe('PrivacyPolicyPage', () => {

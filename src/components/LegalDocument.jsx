@@ -18,7 +18,7 @@ export default function LegalDocument({
     sections,
 }) {
     return (
-        <div className="min-h-screen bg-void relative">
+        <div className="min-h-screen bg-ink relative">
             <div className="absolute inset-0 bg-hud-grid-fine opacity-40 pointer-events-none"></div>
             <NavBar />
 

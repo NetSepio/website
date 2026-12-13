@@ -1,11 +1,6 @@
-export const metadata = {
-    title: 'Mission | NetSepio',
-    description: 'Privacy, sovereignty, and individual agency for the open internet. Why NetSepio builds the sovereignty stack — and the principles behind it.',
-    openGraph: {
-        title: 'Mission | NetSepio',
-        description: 'Privacy, sovereignty, and individual agency for the open internet.',
-    },
-};
+import { MISSION_META, pageMetadata } from '../../lib/seo';
+
+export const metadata = pageMetadata(MISSION_META);
 
 export default function MissionLayout({ children }) {
     return children;

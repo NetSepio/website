@@ -8,7 +8,7 @@ import { Corners, MonoTag } from '../components/hud';
 
 export default function NotFound() {
     return (
-        <div className="min-h-screen bg-void flex items-center justify-center relative overflow-hidden">
+        <div className="min-h-screen bg-ink flex items-center justify-center relative overflow-hidden">
             <div className="absolute inset-0 bg-hud-grid opacity-60 pointer-events-none"></div>
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-cyan/10 rounded-full blur-[150px] mix-blend-screen animate-pulse pointer-events-none"></div>
 

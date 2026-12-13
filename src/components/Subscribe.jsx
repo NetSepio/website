@@ -3,87 +3,46 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { FiArrowUpRight } from "react-icons/fi";
-import { Corners, MonoTag } from "./hud";
-import {
-  pressableScale,
-  revealScale,
-  revealUp,
-  viewportOnce,
-} from "../lib/motion";
+import { Eyebrow, reveal } from "./ui";
+import { SOCIALS } from "../lib/site";
+
+const channels = [
+  { name: "Discord", url: SOCIALS.discord },
+  { name: "Telegram", url: SOCIALS.telegram },
+  { name: "X", url: SOCIALS.x },
+];
 
 const Subscribe = () => {
   return (
-    <section className="py-24 bg-void relative overflow-hidden">
-      <div className="absolute inset-0 bg-hud-grid-fine opacity-50 pointer-events-none"></div>
-
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-
-        {/* Transmission signup */}
-        <motion.div
-          {...revealUp}
-          viewport={viewportOnce}
-          className="relative overflow-hidden mb-24 max-w-5xl mx-auto"
-        >
-          <div className="absolute inset-0 bg-gradient-to-r from-brand-cyan via-brand-darkgreen to-neon opacity-10"></div>
-
-          <div className="relative hud-panel-solid p-12 md:p-16 text-center scanlines overflow-hidden">
-            <Corners />
-            <div className="scan-beam"></div>
-
-            <MonoTag className="mb-6">TRANSMISSION <span className="text-brand-cyan/40">{"//"}</span> SUBSCRIBE</MonoTag>
-
-            <h2 className="font-heading text-3xl md:text-5xl font-bold text-white mb-6 leading-tight uppercase tracking-tight">
-              Build With The <br /> <span className="text-gradient text-glow">Sovereignty Stack</span>
-            </h2>
-            <p className="text-gray-300 text-lg mb-10 max-w-2xl mx-auto">
-              Follow NetSepio for launches and updates across Erebrus,
-              ClawBrick, and Sotreus.
-            </p>
-            <motion.a
-              {...pressableScale}
-              href="https://netsepio.substack.com/"
-              target="_blank"
-              rel="noreferrer"
-              className="btn-hud"
-            >
-              Subscribe <FiArrowUpRight />
-            </motion.a>
-          </div>
-        </motion.div>
-
-        {/* Community */}
-        <motion.div
-          {...revealScale}
-          viewport={viewportOnce}
-          className="text-center"
-        >
-          <h2 className="font-heading text-3xl md:text-4xl font-bold text-white mb-10 uppercase tracking-tight">
-            Join Our Community. <span className="text-brand-cyan">Join the Future.</span>
+    <section aria-labelledby="community-title" className="px-6 pb-24 md:px-14 md:pb-36">
+      <motion.div
+        {...reveal}
+        className="relative mx-auto max-w-[1440px] overflow-hidden rounded-[40px] border border-line bg-ink-2 px-6 py-20 text-center md:px-20 md:py-28"
+      >
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_120%,rgba(8,217,197,0.22),transparent_60%)]"
+        />
+        <div className="relative">
+          <Eyebrow>Community</Eyebrow>
+          <h2 id="community-title" className="mx-auto mt-6 max-w-4xl font-display text-5xl uppercase leading-[0.92] md:text-8xl">
+            Build the sovereign internet <span className="footage-text">with us</span>
           </h2>
-
-          <div className="flex flex-col sm:flex-row justify-center gap-5">
-            <motion.a
-              {...pressableScale}
-              href="https://discordapp.com/invite/5uaFhNpRF6"
-              target="_blank"
-              rel="noreferrer"
-              className="btn-hud-outline w-full sm:w-auto"
-            >
-              Discord <FiArrowUpRight />
-            </motion.a>
-            <motion.a
-              {...pressableScale}
-              href="https://t.me/NetSepio"
-              target="_blank"
-              rel="noreferrer"
-              className="btn-hud-outline w-full sm:w-auto"
-            >
-              Telegram <FiArrowUpRight />
-            </motion.a>
+          <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-fog">
+            Follow NetSepio for launches and updates across Erebrus and Sotreus.
+          </p>
+          <div className="mt-10 flex flex-wrap justify-center gap-3">
+            <a href={SOCIALS.substack} target="_blank" rel="noreferrer" className="btn-light">
+              Subscribe <FiArrowUpRight />
+            </a>
+            {channels.map((channel) => (
+              <a key={channel.name} href={channel.url} target="_blank" rel="noreferrer" className="btn-line">
+                {channel.name} <FiArrowUpRight />
+              </a>
+            ))}
           </div>
-        </motion.div>
-
-      </div>
+        </div>
+      </motion.div>
     </section>
   );
 };
